@@ -1,15 +1,16 @@
 :root {
   color-scheme: light;
-  --color-page: #f4f7fb;
-  --color-card: #ffffff;
-  --color-text: #1f2937;
-  --color-muted: #475569;
-  --color-border: #cbd5e1;
-  --color-focus: #155eef;
-  --rating-neutral: #475569;
-  --rating-weak: #b4232f;
-  --rating-medium: #754500;
-  --rating-strong: #17643a;
+  --page: #fff8e8;
+  --surface: #ffffff;
+  --ink: #171717;
+  --muted: #48443b;
+  --line: #171717;
+  --accent: #ffd84d;
+  --focus: #171717;
+  --rating-neutral: #62645f;
+  --rating-weak: #9d1c29;
+  --rating-medium: #704100;
+  --rating-strong: #155b31;
   --rating-color: var(--rating-neutral);
 }
 
@@ -20,32 +21,21 @@
 body {
   min-height: 100vh;
   margin: 0;
-  background: var(--color-page);
-  color: var(--color-text);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--page);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 1rem;
   line-height: 1.5;
 }
 
-.page-shell {
-  display: flex;
-  flex-direction: column;
-  width: min(100% - 2rem, 760px);
-  min-height: 100vh;
+.app-shell {
+  width: min(100% - 2rem, 640px);
   margin: 0 auto;
-  padding: 3.5rem 0 1.5rem;
-}
-
-.checker-card {
-  padding: clamp(1.25rem, 5vw, 2.5rem);
-  background: var(--color-card);
-  border: 1px solid #e2e8f0;
-  border-radius: 1rem;
-  box-shadow: 0 12px 32px rgb(15 23 42 / 7%);
+  padding: clamp(3rem, 10vh, 6rem) 0 3rem;
 }
 
 .page-header {
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
 }
 
 .eyebrow {
