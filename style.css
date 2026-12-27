@@ -121,8 +121,28 @@ body {
 .checker-form label {
   margin-bottom: 0.6rem;
   color: var(--ink);
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 800;
+}
+
+.label-highlight {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  padding: 0 0.12em;
+}
+
+.label-highlight::after {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0.08em;
+  left: 0;
+  height: 0.38em;
+  background: var(--accent);
+  content: "";
+  transform: rotate(-1.5deg);
+  transform-origin: left;
 }
 
 .checker {
@@ -143,19 +163,13 @@ body {
   margin-bottom: 1.25rem;
 }
 
-.name-field label span {
-  color: var(--muted);
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-
 .name-field input {
   display: block;
   width: 100%;
   min-height: 3.25rem;
   padding: 0.6rem 0.8rem;
   border: 3px solid var(--ink);
-  background: #fff0a8;
+  background: var(--surface);
   box-shadow: 4px 4px 0 var(--ink);
   color: var(--ink);
   font: inherit;
@@ -188,7 +202,7 @@ body {
   padding: 0.75rem 0.9rem;
   border: 0;
   outline: 0;
-  background: #fff0a8;
+  background: var(--surface);
   color: var(--ink);
   font: inherit;
   font-size: 1.125rem;
