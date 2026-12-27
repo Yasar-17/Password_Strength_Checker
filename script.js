@@ -70,8 +70,10 @@ function checkSequence(password) {
     const current = normalized.charCodeAt(index);
     const isAscendingLetter = current >= 97 && current <= 122 && previous >= 97 && previous <= 122 && current === previous + 1;
     const isAscendingDigit = current >= 48 && current <= 57 && previous >= 48 && previous <= 57 && current === previous + 1;
+    const isDescendingLetter = current >= 97 && current <= 122 && previous >= 97 && previous <= 122 && current === previous - 1;
+    const isDescendingDigit = current >= 48 && current <= 57 && previous >= 48 && previous <= 57 && current === previous - 1;
 
-    if (isAscendingLetter || isAscendingDigit) {
+    if (isAscendingLetter || isAscendingDigit || isDescendingLetter || isDescendingDigit) {
       runLength += 1;
       if (runLength >= 3) {
         return true;
@@ -179,7 +181,7 @@ function getSuggestions(password, checks) {
   }
   suggestions.push(...checks.variety.suggestions);
   if (checks.common) suggestions.push("Choose a less common password");
-  if (checks.sequence) suggestions.push("Remove ascending letter or number sequences");
+  if (checks.sequence) suggestions.push("Remove ascending or descending letter and number sequences");
   if (checks.repeat) suggestions.push("Avoid repeating the same character");
   if (checks.keyboardRow) suggestions.push("Avoid neighboring keyboard keys");
   if (checks.personalName) suggestions.push("Remove your name from the password");
