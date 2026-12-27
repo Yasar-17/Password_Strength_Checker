@@ -3,24 +3,37 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f4f7fb">
-    <meta name="description" content="Check password strength privately in your browser.">
+    <meta name="theme-color" content="#fff8e8">
+    <meta name="description" content="Check password strength privately on your device.">
     <title>Password Strength Checker</title>
     <link rel="stylesheet" href="style.css">
     <script src="common.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
-    <main class="page-shell">
-      <section class="checker-card" aria-labelledby="page-title">
-        <header class="page-header">
-          <p class="eyebrow">Network Security · CCS354</p>
-          <h1 id="page-title">Password Strength Checker</h1>
-          <p class="intro">See how a password holds up against common guessing methods. Your check stays on this device.</p>
-        </header>
+    <main class="app-shell">
+      <header class="page-header">
+        <p class="header-kicker"><span class="kicker-mark" aria-hidden="true"></span> Password strength checker</p>
+        <h1 id="page-title">Make your <span class="title-highlight">password</span><br>harder to guess.</h1>
+        <p>See its strength, spot personal details, and get clear ways to improve.</p>
+      </header>
 
-        <form class="checker-form" autocomplete="off" onsubmit="return false">
-          <label for="password">Enter a password to check</label>
+      <section class="checker" aria-labelledby="page-title">
+        <div class="checker-form">
+          <div class="name-field">
+            <label for="name">Your name <span>(optional)</span></label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autocomplete="off"
+              autocapitalize="words"
+              spellcheck="false"
+              maxlength="80"
+            >
+          </div>
+
+          <label for="password">Password</label>
           <div class="password-control">
             <input
               id="password"
@@ -29,53 +42,54 @@
               autocomplete="off"
               spellcheck="false"
               autocapitalize="off"
-              aria-describedby="privacy-note"
             >
-            <button id="visibility-toggle" class="visibility-toggle" type="button" aria-pressed="false" aria-label="Show password">
-              Show
+            <button
+              id="visibility-toggle"
+              class="visibility-toggle"
+              type="button"
+              aria-pressed="false"
+              aria-label="Show password"
+              data-visible="false"
+            >
+              <svg class="eye-icon icon-eye" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg class="eye-icon icon-eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"></path>
+                <path d="M9.9 5.2A11 11 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 3.8-.8"></path>
+              </svg>
             </button>
           </div>
-        </form>
+        </div>
 
         <section class="results" aria-label="Password strength results">
           <div class="score-row">
-            <div>
-              <p class="result-label">Strength</p>
-              <p id="rating" class="rating neutral" aria-live="polite" aria-atomic="true">Enter a password to see its rating</p>
-            </div>
-            <p id="score" class="score-value" aria-label="Score out of 100">— <span>/ 100</span></p>
+            <p id="rating" class="rating neutral" aria-live="polite" aria-atomic="true">Waiting for a password</p>
+            <p id="score" class="score-value" aria-label="Score out of 100">—<span>/ 100</span></p>
           </div>
           <progress id="score-bar" max="100" value="0" aria-label="Password strength score">0%</progress>
 
-          <div class="estimates" aria-label="Estimates">
+          <div class="suggestions-panel">
+            <h2>Suggestions</h2>
+            <ul id="suggestions" aria-live="polite" aria-relevant="additions text" aria-label="Password suggestions">
+              <li class="empty-suggestions">Start typing to see ways to improve.</li>
+            </ul>
+          </div>
+
+          <div class="estimates" aria-label="Password estimates">
             <div class="estimate">
-              <span class="result-label">Estimated entropy</span>
+              <span class="estimate-label">Estimated entropy</span>
               <span id="entropy" class="estimate-value">—</span>
             </div>
             <div class="estimate">
-              <span class="result-label">Time to try every combination</span>
+              <span class="estimate-label">Offline guess estimate</span>
               <span id="guess-time" class="estimate-value">—</span>
             </div>
           </div>
-
-          <div class="suggestions-panel">
-            <h2>Ways to improve</h2>
-            <ul id="suggestions" aria-live="polite" aria-relevant="additions text" aria-label="Password suggestions">
-              <li class="empty-suggestions">Suggestions will appear here as you type.</li>
-            </ul>
-          </div>
         </section>
 
-        <p id="privacy-note" class="privacy-note">
-          Your password never leaves this device. This rating is an estimate, not a guarantee of safety.
-        </p>
       </section>
-
-      <footer class="site-footer">
-        <p><strong>Network Security (CCS354)</strong> · B.Tech Artificial Intelligence and Data Science</p>
-        <p>C Abdul Hakeem College of Engineering and Technology (Affiliated to Anna University)</p>
-        <p>Mohd. Zahangir Ali Molla · Mohammed Zaid I · Mithin Sriram V. M · Mohammed Yasar M</p>
-      </footer>
     </main>
   </body>
 </html>

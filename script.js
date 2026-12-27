@@ -1,6 +1,7 @@
 "use strict";
 
 const passwordInput = document.querySelector("#password");
+const nameInput = document.querySelector("#name");
 const visibilityToggle = document.querySelector("#visibility-toggle");
 const ratingOutput = document.querySelector("#rating");
 const scoreOutput = document.querySelector("#score");
@@ -45,6 +46,19 @@ function checkCommonPassword(password) {
     withoutTrailingDigitsAndSymbols.length > 0 &&
     COMMON_PASSWORDS.has(withoutTrailingDigitsAndSymbols)
   );
+}
+
+function checkPersonalName(password, name) {
+  const normalizedPassword = password.normalize("NFKD").replace(/\p{M}/gu, "").toLocaleLowerCase();
+  const passwordLetters = normalizedPassword.replace(/[^\p{L}\p{N}]/gu, "");
+  const nameParts = name
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLocaleLowerCase()
+    .split(/[^\p{L}\p{N}]+/gu)
+    .filter((part) => [...part].length >= 3);
+
+  return nameParts.some((part) => passwordLetters.includes(part));
 }
 
 function checkSequence(password) {
@@ -98,7 +112,7 @@ function checkKeyboardRow(password) {
 
 function calculateScore(password, checks) {
   let score = Math.min(password.length * 2.5, 40) + checks.variety.count * 10;
-  const hasPenalty = checks.common || checks.sequence || checks.repeat || checks.keyboardRow;
+  const hasPenalty = checks.common || checks.sequence || checks.repeat || checks.keyboardRow || checks.personalName;
 
   if (!hasPenalty) {
     score += 20;
@@ -110,6 +124,9 @@ function calculateScore(password, checks) {
     score -= 10;
   }
   if (checks.keyboardRow) {
+    score -= 15;
+  }
+  if (checks.personalName) {
     score -= 15;
   }
 
@@ -165,13 +182,14 @@ function getSuggestions(password, checks) {
   if (checks.sequence) suggestions.push("Remove ascending letter or number sequences");
   if (checks.repeat) suggestions.push("Avoid repeating the same character");
   if (checks.keyboardRow) suggestions.push("Avoid neighboring keyboard keys");
+  if (checks.personalName) suggestions.push("Remove your name from the password");
   return suggestions;
 }
 
 function updatePage() {
   const password = passwordInput.value;
   if (password.length === 0) {
-    ratingOutput.textContent = "Enter a password to see its rating";
+    ratingOutput.textContent = "Waiting for a password";
     ratingOutput.className = "rating neutral";
     scoreOutput.innerHTML = "— <span>/ 100</span>";
     scoreBar.value = 0;
@@ -192,7 +210,8 @@ function updatePage() {
     common: checkCommonPassword(password),
     sequence: checkSequence(password),
     repeat: checkRepeat(password),
-    keyboardRow: checkKeyboardRow(password)
+    keyboardRow: checkKeyboardRow(password),
+    personalName: checkPersonalName(password, nameInput.value)
   };
   const score = calculateScore(password, checks);
   const rating = score < 40 ? "Weak" : score < 70 ? "Medium" : "Strong";
@@ -228,12 +247,13 @@ function updatePage() {
 }
 
 passwordInput.addEventListener("input", updatePage);
+nameInput.addEventListener("input", updatePage);
 visibilityToggle.addEventListener("click", () => {
   const isVisible = passwordInput.type === "text";
   passwordInput.type = isVisible ? "password" : "text";
-  visibilityToggle.textContent = isVisible ? "Show" : "Hide";
   visibilityToggle.setAttribute("aria-label", isVisible ? "Show password" : "Hide password");
   visibilityToggle.setAttribute("aria-pressed", String(!isVisible));
+  visibilityToggle.dataset.visible = String(!isVisible);
   passwordInput.focus();
 });
 
