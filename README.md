@@ -4,6 +4,8 @@ A small, private password checker that runs entirely in your browser. Enter a pa
 
 The optional name field checks whether a name part of at least three characters appears in the password. A match removes the clean-score bonus, subtracts 15 points, and adds a suggestion to remove the name. The name and password are checked locally and are not saved.
 
+The checker also flags common passwords, repeated characters, keyboard patterns, and ascending or descending letter and number sequences.
+
 ## Run locally
 
 1. Use Python 3.10 or later.
